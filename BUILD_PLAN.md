@@ -205,6 +205,12 @@ So we ask the owner first, and the app carries the rest.
       or on the person's profile so all their listings share it.
       `06_profiles.sql` already planned social links on profiles, and the
       public shareable listings item above wants them there.
+- [ ] **Scroll cue on the landing hero** (`landing/`): at the bottom of the
+      hero, a small "SCROLL" label in spaced capitals above an outlined,
+      mouse-shaped pill with a dot inside. The dot moves up and down inside
+      the pill on a loop, to say there's more below. Motion-free for
+      reduced-motion visitors. Add it to `landing/DESIGN_SPEC.md` when built,
+      since the spec doesn't have one yet.
 
 ## Scoring reference
 
