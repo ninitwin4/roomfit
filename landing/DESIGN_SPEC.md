@@ -215,7 +215,7 @@ Ground: `--paper-deep`.
 - Eyebrow: A NOTE FROM NI NI
 - Headline: Why I'm building this
 - Body: When I moved to San Francisco, I had no network and no rental history here. I tried Craigslist and nearly got scammed. Facebook groups were the best option — and every listing was a stranger I had to guess about. Later, as the one listing a room, it took 4–5 weeks to find someone. So I'm building the tool I kept wishing existed.
-- Sign-off: — Ni Ni, founder
+- Sign-off: — Ni Ni
 
 **Team cards:** real photo, name, role, text links ("LinkedIn ↗", "GitHub ↗"). No stock people.
 

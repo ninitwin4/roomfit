@@ -79,14 +79,14 @@ export const EXAMPLE_MATCH = {
 export const TEAM = [
   {
     name: "Ni Ni",
-    role: "Founder",
+    role: "Product Builder",
     initials: "NN",
     photo: "/img/team-nini.jpg",
     site: "https://ninitinwin.com/",
   },
   {
     name: "Vincent L.",
-    role: "Co-founder",
+    role: "Co-founder, Engineer",
     initials: "VL",
     photo: "/img/team-vincent.jpg",
     site: "https://vincentlai.web.app/",

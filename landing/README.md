@@ -70,7 +70,7 @@ Decided by Vincent; flagged here so the spec and the build can be reconciled.
 - **Founder video:** a YouTube embed (privacy-enhanced domain, lazy-loaded),
   rather than loading only on click. The ID is `FOUNDER_VIDEO_ID` in
   `lib/content.js`; set it to null for the placeholder.
-- **Team:** Vincent L., Co-founder. Links and photos not provided yet are left
+- **Team:** Ni Ni, Product Builder, and Vincent L., Co-founder, Engineer. Links and photos not provided yet are left
   out rather than shown as dead links.
 - **Fit receipt:** a 17-second looping "how it works" demo (set preferences,
   Find my fit, open the top room's receipt) instead of a one-time fill. It is

@@ -68,7 +68,7 @@ export default function Founder() {
             Later, as the one listing a room, it took 4–5 weeks to find someone. So I'm building
             the tool I kept wishing existed.
           </p>
-          <p className={styles.signoff}>— Ni Ni, founder</p>
+          <p className={styles.signoff}>— Ni Ni</p>
         </div>
 
         <ul className={styles.team}>
