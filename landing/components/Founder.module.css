@@ -186,6 +186,58 @@
   background: var(--paper-deep);
 }
 
+/* ---------- come along ---------- */
+
+.follow {
+  width: 100%;
+  max-width: 560px;
+  padding: 8px 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.followTitle {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.followText {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  margin-bottom: 6px;
+}
+
+/* Each link is at least 44px tall, so it's an easy tap on a phone. */
+.social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+}
+
+.social a,
+.group {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+/* The group link sits on its own line, close under the three accounts. */
+.group {
+  margin-top: -12px;
+}
+
 /* ---------- closing line ---------- */
 
 .footer {
@@ -260,6 +312,19 @@
   .avatar {
     width: 72px;
     height: 72px;
+  }
+
+  .follow {
+    padding-top: 16px;
+    gap: 14px;
+  }
+
+  .followTitle {
+    font-size: 30px;
+  }
+
+  .followText {
+    font-size: 17px;
   }
 
   .footer {

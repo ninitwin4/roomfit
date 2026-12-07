@@ -93,6 +93,15 @@ export const TEAM = [
   },
 ];
 
+// The "Come along" block at the end of the page. The group is roomfit's own
+// (started by Ni Ni) and gets its own line under the three accounts.
+export const FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/1644438564044588";
+export const SOCIAL = [
+  { label: "Instagram", url: "https://www.instagram.com/joinroomfit/" },
+  { label: "Facebook", url: "https://www.facebook.com/joinroomfit" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/company/joinroomfit/" },
+];
+
 // The founder video: the ID from its YouTube link (youtube.com/watch?v=<ID>).
 // Set to null to show the placeholder with a play button instead.
 export const FOUNDER_VIDEO_ID = "NDwgZKqwwfQ";

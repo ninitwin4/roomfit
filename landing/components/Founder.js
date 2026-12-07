@@ -1,4 +1,4 @@
-import { TEAM, FOUNDER_VIDEO_ID } from "@/lib/content";
+import { TEAM, FOUNDER_VIDEO_ID, FACEBOOK_GROUP_URL, SOCIAL } from "@/lib/content";
 import styles from "./Founder.module.css";
 
 // Founder note, team, and the page's closing line.
@@ -101,6 +101,31 @@ export default function Founder() {
           ))}
         </ul>
       </article>
+
+      {/* Come along: the three accounts, then roomfit's own Facebook group on
+          its own line. Text links and ↗ only, per the spec: no logos. */}
+      <div className={`${styles.follow} reveal`}>
+        <span className="eyebrow">Follow along</span>
+        <h2 className={styles.followTitle}>Come along while we build it</h2>
+        <p className={styles.followText}>
+          We're building roomfit in San Francisco. Follow along for updates, or join the group
+          and tell us what you need.
+        </p>
+        <ul className={styles.social}>
+          {SOCIAL.map((s) => (
+            <li key={s.label}>
+              <a className="textlink" href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.label} <span aria-hidden="true">↗</span>
+                <span className="srOnly"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className={`textlink ${styles.group}`} href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener noreferrer">
+          Join the Facebook group <span aria-hidden="true">↗</span>
+          <span className="srOnly"> (opens in a new tab)</span>
+        </a>
+      </div>
 
       <footer className={styles.footer}>
         <span>roomfit is in beta, built in San Francisco.</span>
