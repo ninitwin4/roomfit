@@ -142,7 +142,9 @@ Zigzag rows; mobile stacks text then visual. Visual: circular-cropped room photo
 - Chip: 4–5 weeks to fill a room
 - Button: **List your room** → `https://app.joinroomfit.com`
 
-**Rules:** never name specific Facebook groups; no Facebook logo, blue or lookalike UI; stats carry a source + date.
+**Rules:** never name specific Facebook groups — other people's, that is;
+roomfit's own group is linked from "Come along" in §5. No Facebook logo, blue
+or lookalike UI; stats carry a source + date.
 
 **Motion:** chips count up on scroll into view; card slides over the circle. Once.
 
@@ -219,6 +221,19 @@ Ground: `--paper-deep`.
 
 **Team cards:** real photo, name, role, text links ("LinkedIn ↗", "GitHub ↗"). No stock people.
 
+**Come along** — under the team card, still on `--paper-deep`, centred.
+- Eyebrow: FOLLOW ALONG
+- Headline: Come along while we build it
+- Body: We're building roomfit in San Francisco. Follow along for updates, or join the group and tell us what you need.
+- Line 1: Instagram ↗ · Facebook ↗ · LinkedIn ↗
+- Line 2: Join the Facebook group ↗ — roomfit's own group, so it gets its own
+  line; same text-link style as the three above it, not a button.
+- All four are text links in `--accent` with a trailing ↗, per "no icon
+  library": no logos, no brand colours, no lookalike buttons. Each opens in a
+  new tab (`rel="noopener noreferrer"`) and carries a screen-reader "(opens in
+  a new tab)". Links are 44px tall so they're an easy tap.
+- URLs live in `lib/content.js` (`SOCIAL`, `FACEBOOK_GROUP_URL`).
+
 **Trust line:** roomfit is in beta, built in San Francisco. · hello@joinroomfit.com · GitHub (public repo)
 
 ---
@@ -268,7 +283,7 @@ A unique-constraint error on insert = Duplicate state. Sign-ups are read only in
 - Receipt labeled EXAMPLE MATCH; the app is called a **demo** (seed data)
 - No sign-up counts, testimonials or press logos until real
 - Stats carry a source and date
-- Never name specific Facebook groups
+- Never name other people's Facebook groups (roomfit's own is linked in §5)
 
 ---
 
@@ -276,7 +291,8 @@ A unique-constraint error on insert = Duplicate state. Sign-ups are read only in
 
 - [x] Join direction: **list**
 - [ ] How it works section: add, or drop (not in the export)
-- [ ] Footer: add a minimal one, or drop (not in the export)
+- [x] Footer: **dropped**. The page ends with "Come along" and the trust line
+      inside §5, so there is no separate footer.
 - [ ] Founder layout: confirm the exported one is final
 - [ ] Teammate name, role, photo, links
 - [ ] Video URL (or omit)
