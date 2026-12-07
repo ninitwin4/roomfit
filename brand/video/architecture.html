@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RoomFit Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4f1e5; --surface: #f1ecdb; --card: #ffffff;
+    --ink: #191c1a; --ink-soft: #646d66; --line: #e3decb;
+    --accent: #2f6f4e; --fit-low: #a8564a;
+    --display: "EB Garamond", Georgia, serif;
+    --ui: "Plus Jakarta Sans", system-ui, sans-serif;
+    --data: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--ui); position: relative; }
+
+  .title { position: absolute; left: 96px; top: 70px; }
+  .title h1 { font-family: var(--display); font-weight: 600; font-size: 68px; letter-spacing: -0.5px; line-height: 1; }
+  .title p { margin-top: 18px; font-size: 26px; color: var(--ink-soft); font-weight: 500; }
+
+  .card { position: absolute; background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+          box-shadow: 0 2px 4px rgba(20,30,25,.04), 0 6px 18px rgba(20,30,25,.06); padding: 26px 30px; }
+  .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); }
+  .card h2 { font-size: 30px; font-weight: 700; margin-top: 8px; letter-spacing: -0.3px; }
+  .card p, .card li { font-size: 19px; line-height: 1.45; color: var(--ink-soft); margin-top: 10px; }
+  .card ul { list-style: none; padding: 0; margin-top: 8px; }
+  .card li { margin-top: 6px; padding-left: 22px; position: relative; color: var(--ink); }
+  .card li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .mono { font-family: var(--data); font-size: 17px; color: var(--ink); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 7px 14px; border-radius: 999px;
+          font-size: 17px; font-weight: 600; }
+  .pill.no { background: #f6e9e6; color: var(--fit-low); }
+  .pill.yes { background: #e5efe9; color: var(--accent); }
+
+  /* Supabase container */
+  .supa h2 { display: flex; align-items: baseline; gap: 14px; }
+  .supa h2 span { font-size: 18px; font-weight: 500; color: var(--ink-soft); }
+  .box { position: absolute; width: 260px; height: 110px; background: var(--paper); border: 1.5px solid var(--line);
+         border-radius: 14px; padding: 16px 18px; }
+  .box b { display: block; font-size: 20px; font-weight: 700; }
+  .box b.mono { font-size: 18px; font-weight: 500; }
+  .box span { display: block; font-size: 16px; color: var(--ink-soft); margin-top: 6px; line-height: 1.35; }
+  .rls { position: absolute; left: 30px; right: 30px; bottom: 28px; height: 78px; border-radius: 14px;
+         background: var(--accent); color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 22px; }
+  .rls b { font-size: 20px; font-weight: 700; }
+  .rls span { font-size: 18px; opacity: .9; }
+
+  .label { position: absolute; font-size: 18px; color: var(--ink-soft); font-weight: 500; text-align: center; line-height: 1.3; }
+  .label .mono { font-size: 18px; color: var(--accent); }
+
+  .legend { position: absolute; left: 96px; bottom: 44px; display: flex; gap: 36px; font-size: 17px; color: var(--ink-soft); align-items: center; }
+  .legend i { display: inline-block; width: 44px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: 10px; }
+  .legend i.dash { border-top-style: dashed; }
+  .mark { position: absolute; right: 96px; bottom: 34px; font-family: var(--display); font-weight: 600; font-size: 40px; color: var(--accent); }
+
+  svg.wires { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div class="title">
+  <h1>How RoomFit works</h1>
+  <p>The ranking service never touches the database.</p>
+</div>
+
+<svg class="wires" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2f6f4e"/>
+    </marker>
+  </defs>
+  <g stroke="#2f6f4e" stroke-width="3" fill="none" stroke-linecap="round">
+    <!-- app -> ranking (request) and back (response) -->
+    <line x1="480" y1="335" x2="1396" y2="335" marker-end="url(#head)"/>
+    <line x1="1400" y1="395" x2="484" y2="395" marker-end="url(#head)"/>
+    <!-- app <-> supabase -->
+    <line x1="482" y1="585" x2="654" y2="585" marker-start="url(#head)" marker-end="url(#head)"/>
+    <!-- import -> supabase -->
+    <line x1="480" y1="880" x2="654" y2="880" marker-end="url(#head)"/>
+    <!-- parse-post -> claude and back -->
+    <line x1="1264" y1="625" x2="1396" y2="625" marker-start="url(#head)" marker-end="url(#head)"/>
+    <!-- pg_net -> mailer -->
+    <line x1="1264" y1="800" x2="1396" y2="800" marker-end="url(#head)"/>
+    <!-- pg_cron keep-awake -> ranking /health -->
+    <path d="M1264 505 H1560 V448" stroke-dasharray="9 9" marker-end="url(#head)"/>
+  </g>
+</svg>
+
+<!-- arrow labels -->
+<div class="label" style="left:520px; top:296px; width:840px;"><span class="mono">POST /rank</span> &nbsp;{ preferences, rooms }</div>
+<div class="label" style="left:520px; top:408px; width:840px;">a score and a plain-language reason for every factor</div>
+<div class="label" style="left:478px; top:500px; width:180px;">sign in, read rooms, save listings, messages</div>
+<div class="label" style="left:478px; top:820px; width:180px;">new rooms, daily</div>
+<div class="label" style="left:1262px; top:590px; width:140px;">post text</div>
+<div class="label" style="left:1262px; top:762px; width:140px;"><span class="mono" style="font-size:15px">email_outbox</span></div>
+<div class="label" style="left:1576px; top:470px; width:330px; text-align:left; font-size:17px;"><span class="mono" style="font-size:16px">/health</span> every 10 min</div>
+
+<!-- the app -->
+<div class="card" style="left:96px; top:290px; width:384px; height:340px;">
+  <div class="eyebrow">The app</div>
+  <h2>React + Vite</h2>
+  <p><span class="mono">app.joinroomfit.com</span> on Vercel</p>
+  <ul>
+    <li>Holds the sign-in session</li>
+    <li>Sends rooms to be ranked</li>
+    <li>Shows the fit receipt</li>
+    <li>Team: import from a post</li>
+  </ul>
+</div>
+
+<!-- craigslist import -->
+<div class="card" style="left:96px; top:782px; width:384px; height:196px;">
+  <div class="eyebrow">Craigslist import</div>
+  <h2>Daily script</h2>
+  <p>Built by Vincent L. Runs at 9:00 PT through Apify and adds new SF rooms.</p>
+</div>
+
+<!-- supabase -->
+<div class="card supa" style="left:660px; top:470px; width:600px; height:508px;">
+  <div class="eyebrow">Database, sign-in, files, jobs</div>
+  <h2>Supabase <span>Postgres</span></h2>
+  <div class="box" style="left:30px; top:120px;"><b>Tables + Auth</b><span>rooms, profiles, messages, favourites</span></div>
+  <div class="box" style="left:310px; top:120px;"><b class="mono">parse-post</b><span>Edge Function, team account only</span></div>
+  <div class="box" style="left:30px; top:250px;"><b>Storage</b><span>room photos and avatars</span></div>
+  <div class="box" style="left:310px; top:250px;"><b>pg_cron + pg_net</b><span>scheduled jobs, outgoing calls</span></div>
+  <div class="rls"><b>Row-level security</b><span>the database decides who sees what</span></div>
+</div>
+
+<!-- ranking service -->
+<div class="card" style="left:1404px; top:220px; width:420px; height:224px;">
+  <div class="eyebrow">Ranking service</div>
+  <h2>FastAPI on Render</h2>
+  <p>3 hard filters, then 5 factors × 20 pts, each with a reason.</p>
+  <div class="pill no">No database · no keys · no user data</div>
+</div>
+
+<!-- claude -->
+<div class="card" style="left:1404px; top:540px; width:420px; height:180px;">
+  <div class="eyebrow">AI, reading posts only</div>
+  <h2>Claude Haiku 5.5</h2>
+  <p>Returns rent, area, pets and smoking, each with the words it came from.</p>
+</div>
+
+<!-- mailer -->
+<div class="card" style="left:1404px; top:756px; width:420px; height:222px;">
+  <div class="eyebrow">Email</div>
+  <h2>Mailer on Cloud Run</h2>
+  <p>Sends from the team Gmail: claim links, new messages, team alerts.</p>
+</div>
+
+<div class="legend"><span><i></i>request</span><span><i class="dash"></i>scheduled</span></div>
+<div class="mark">roomfit</div>
+
+</body>
+</html>

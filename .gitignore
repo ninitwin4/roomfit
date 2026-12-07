@@ -21,6 +21,9 @@ dist/
 .env*
 !.env.example
 
+# claude code — launch.json is shared; settings.local.json is personal
+.claude/settings.local.json
+
 # os
 .DS_Store
 
