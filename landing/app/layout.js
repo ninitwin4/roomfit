@@ -1,28 +1,42 @@
-import { EB_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/content";
 import "./globals.css";
 
-// Self-hosted by Next at build time: no request to Google from visitors.
+// The font files live in ./fonts and are served from our own domain, so no
+// visitor ever calls Google — and neither does the build.
+//
+// These were `next/font/google`, which downloads the files at build time. When
+// that download fails (Google intermittently serves a URL shape Turbopack
+// can't parse), Next doesn't warn — it fails the build with "Can't resolve
+// '@vercel/turbopack-next/internal/font/google/font'", once per @font-face.
+// That took joinroomfit.com's deploys down on Dec 9. See vercel/next.js#99574.
+//
+// Each file is the variable font, latin subset — the same subset the Google
+// loader was fetching, so the rendered page is unchanged. To update one, take
+// the woff2 URL from fonts.googleapis.com/css2 for that family and weight
+// range and replace the file; nothing else needs to change.
 // EB Garamond loads its real italic, per the design system.
-const display = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+const display = localFont({
+  src: [
+    { path: "./fonts/eb-garamond-normal-latin.woff2", weight: "500 700", style: "normal" },
+    { path: "./fonts/eb-garamond-italic-latin.woff2", weight: "500 700", style: "italic" },
+  ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const body = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const body = localFont({
+  src: [{ path: "./fonts/plus-jakarta-sans-normal-latin.woff2", weight: "400 700", style: "normal" }],
   variable: "--font-body",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
-const data = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+const data = localFont({
+  src: [{ path: "./fonts/jetbrains-mono-normal-latin.woff2", weight: "500 700", style: "normal" }],
   variable: "--font-data",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const title = "roomfit — Find a room that fits in San Francisco";

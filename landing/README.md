@@ -11,6 +11,7 @@ and nothing here changes it.
 | Path | What |
 |---|---|
 | `app/` | Next.js App Router: `page.js`, `layout.js` (fonts, SEO), `globals.css` (tokens), `actions.js` (waitlist server action) |
+| `app/fonts/` | The three families as variable woff2, loaded with `next/font/local` — see DESIGN_SPEC, "Load fonts" |
 | `components/` | One file per section, plus `Sky.js` (the three.js hero sky) |
 | `lib/content.js` | Links, team, neighbourhood list, example receipt — edit copy here |
 | `public/img/` | Skylines and room photos, copied from `design/assets/` |

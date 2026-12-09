@@ -68,7 +68,12 @@ From the design system. Paste into `app/globals.css`; use the custom properties,
 }
 ```
 
-Load fonts with `next/font/google` (EB Garamond 500–700 incl. real italic; Plus Jakarta Sans 400/500/600/700; JetBrains Mono 500/700).
+Load fonts with `next/font/local` from `app/fonts/` (EB Garamond 500–700 incl. real
+italic; Plus Jakarta Sans 400–700; JetBrains Mono 500–700) — variable woff2, latin
+subset. **Not `next/font/google`:** it downloads at build time, and when Google
+serves a URL shape Turbopack can't parse the build dies with "Can't resolve
+'@vercel/turbopack-next/internal/font/google/font'". That broke the deploy on
+Dec 9, 2026. Keep the files in the repo.
 
 Landing-only values seen in the export (derived, keep as tokens if used): `--paper-deep: #eae5d6` (founder section ground), `--accent-deep: #235a3e` (button hover on pine).
 
