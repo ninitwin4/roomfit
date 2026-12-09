@@ -45,6 +45,7 @@ function Video() {
 
 export default function Founder() {
   return (
+    <>
     <section id="founder" className={styles.section} aria-labelledby="founder-title">
       <article className={`${styles.card} reveal`}>
         <div className={styles.videoWrap}>
@@ -61,8 +62,8 @@ export default function Founder() {
           </h2>
           <p className={styles.letter}>
             When I moved to San Francisco, I had no network and no rental history here. I tried
-            Craigslist and nearly got scammed. Facebook groups were the best option, and every
-            listing was a stranger I had to guess about.
+            the usual listing sites and nearly got scammed. Every listing was a stranger I had to
+            guess about.
           </p>
           <p className={styles.letter}>
             Later, as the one listing a room, it took 4–5 weeks to find someone. So I'm building
@@ -101,12 +102,16 @@ export default function Founder() {
           ))}
         </ul>
       </article>
+    </section>
 
-      {/* Come along: the three accounts, then roomfit's own Facebook group on
-          its own line. Text links and ↗ only, per the spec: no logos. */}
+    {/* Come along: the three accounts, then roomfit's own Facebook group on
+        its own line. Text links and ↗ only, per the spec: no logos. Full-bleed
+        pine, like the receipt section, so the page closes on the brand colour;
+        the trust line sits inside it rather than on a cream strip below. */}
+    <section id="follow" className={styles.followSection} aria-labelledby="follow-title">
       <div className={`${styles.follow} reveal`}>
-        <span className="eyebrow">Follow along</span>
-        <h2 className={styles.followTitle}>Come along while we build it</h2>
+        <span className={`eyebrow ${styles.followEyebrow}`}>Follow along</span>
+        <h2 id="follow-title" className={styles.followTitle}>Come along while we build it</h2>
         <p className={styles.followText}>
           We're building roomfit in San Francisco. Follow along for updates, or join the group
           and tell us what you need.
@@ -114,14 +119,14 @@ export default function Founder() {
         <ul className={styles.social}>
           {SOCIAL.map((s) => (
             <li key={s.label}>
-              <a className="textlink" href={s.url} target="_blank" rel="noopener noreferrer">
+              <a className={styles.link} href={s.url} target="_blank" rel="noopener noreferrer">
                 {s.label} <span aria-hidden="true">↗</span>
                 <span className="srOnly"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
         </ul>
-        <a className={`textlink ${styles.group}`} href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener noreferrer">
+        <a className={`${styles.link} ${styles.group}`} href={FACEBOOK_GROUP_URL} target="_blank" rel="noopener noreferrer">
           Join the Facebook group <span aria-hidden="true">↗</span>
           <span className="srOnly"> (opens in a new tab)</span>
         </a>
@@ -131,5 +136,6 @@ export default function Founder() {
         <span>roomfit is in beta, built in San Francisco.</span>
       </footer>
     </section>
+    </>
   );
 }

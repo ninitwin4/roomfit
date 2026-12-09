@@ -209,29 +209,38 @@ Anchor `id="join"`.
 
 ## 5. Founder + team
 
-Ground: `--paper-deep`.
+Ground: `--paper-deep` for the founder card; the Come along band below it is
+`--accent` (see below).
 
 **Video:** poster + play button, caption *Why I'm building roomfit*. If no video yet, **omit the block** — no "coming soon". Load the embed only on click.
 
 **Founder note**
 - Eyebrow: A NOTE FROM NI NI
 - Headline: Why I'm building this
-- Body: When I moved to San Francisco, I had no network and no rental history here. I tried Craigslist and nearly got scammed. Facebook groups were the best option — and every listing was a stranger I had to guess about. Later, as the one listing a room, it took 4–5 weeks to find someone. So I'm building the tool I kept wishing existed.
+- Body: When I moved to San Francisco, I had no network and no rental history here. I tried the usual listing sites and nearly got scammed. Every listing was a stranger I had to guess about. Later, as the one listing a room, it took 4–5 weeks to find someone. So I'm building the tool I kept wishing existed.
+- **Name no site here.** "The usual listing sites" replaced "Craigslist", and the
+  Facebook-groups sentence came out: roomfit's own Facebook group is linked a
+  few hundred pixels below, so naming Facebook as the place full of strangers
+  read badly next to it. Keep the complaint about the places, not their names.
 - Sign-off: — Ni Ni
 
 **Team cards:** real photo, name, role, text links ("LinkedIn ↗", "GitHub ↗"). No stock people.
 
-**Come along** — under the team card, still on `--paper-deep`, centred.
+**Come along** — its own full-bleed `--accent` band under the founder card
+(`#follow`), centred, so the page closes on pine as the receipt section opens
+on it. The trust line sits inside the band, not on a cream strip below.
 - Eyebrow: FOLLOW ALONG
 - Headline: Come along while we build it
 - Body: We're building roomfit in San Francisco. Follow along for updates, or join the group and tell us what you need.
 - Line 1: Instagram ↗ · Facebook ↗ · LinkedIn ↗
 - Line 2: Join the Facebook group ↗ — roomfit's own group, so it gets its own
   line; same text-link style as the three above it, not a button.
-- All four are text links in `--accent` with a trailing ↗, per "no icon
-  library": no logos, no brand colours, no lookalike buttons. Each opens in a
-  new tab (`rel="noopener noreferrer"`) and carries a screen-reader "(opens in
-  a new tab)". Links are 44px tall so they're an easy tap.
+- All four are text links with a trailing ↗, per "no icon library": no logos,
+  no brand colours, no lookalike buttons. Each opens in a new tab
+  (`rel="noopener noreferrer"`) and carries a screen-reader "(opens in a new
+  tab)". Links are 44px tall so they're an easy tap.
+- Everything in the band is `--paper`, including the eyebrow and the trust
+  line: on pine, `--accent` is the ground and `--ink-soft` disappears.
 - URLs live in `lib/content.js` (`SOCIAL`, `FACEBOOK_GROUP_URL`).
 
 **Trust line:** roomfit is in beta, built in San Francisco. · hello@joinroomfit.com · GitHub (public repo)

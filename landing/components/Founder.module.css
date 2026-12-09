@@ -188,10 +188,22 @@
 
 /* ---------- come along ---------- */
 
+/* Full-bleed pine, the same ground as the receipt section, closing the page on
+   the brand colour. Everything inside is --paper, including the trust line:
+   --ink-soft and --accent both disappear on pine. */
+.followSection {
+  background: var(--accent);
+  color: var(--paper);
+  padding: 56px var(--gutter) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
 .follow {
   width: 100%;
   max-width: 560px;
-  padding: 8px 12px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,20 +211,27 @@
   text-align: center;
 }
 
+/* The eyebrow is --accent by default, which is this ground. */
+.followEyebrow {
+  color: var(--paper);
+}
+
 .followTitle {
   font-weight: 700;
   font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  color: var(--paper);
 }
 
 .followText {
   font-size: 16px;
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: rgba(244, 241, 229, 0.86);
   text-wrap: pretty;
   margin-bottom: 6px;
 }
+
 
 /* Each link is at least 44px tall, so it's an easy tap on a phone. */
 .social {
@@ -225,12 +244,17 @@
   column-gap: 24px;
 }
 
-.social a,
-.group {
+/* Same shape as .textlink, in --paper instead of --accent (which is the
+   ground here). 44px tall, so it's an easy tap on a phone. */
+.link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: 16px;
+  font-weight: 600;
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* The group link sits on its own line, close under the three accounts. */
@@ -248,7 +272,7 @@
   text-align: center;
   font-size: 14px;
   line-height: 1.5;
-  color: #4f5751;
+  color: rgba(244, 241, 229, 0.8);
 }
 
 /* ---------- tablet and up ---------- */
@@ -314,8 +338,12 @@
     height: 72px;
   }
 
+  .followSection {
+    padding: 96px var(--gutter) 72px;
+    gap: 36px;
+  }
+
   .follow {
-    padding-top: 16px;
     gap: 14px;
   }
 
